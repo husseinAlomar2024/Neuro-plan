@@ -1,15 +1,27 @@
 # NeuroPlan
 
+[![tests](https://github.com/husseinAlomar2024/Neuro-plan/actions/workflows/tests.yml/badge.svg)](https://github.com/husseinAlomar2024/Neuro-plan/actions/workflows/tests.yml)
+
 A Windows desktop study planner with an always-on study coach. A deterministic scheduling engine does the
 math (what to study, when, for how long); the coach plans *with* you in a chat panel, reacts to what you do,
 and changes the plan only through the same validated, undoable tools the buttons use. It works fully offline;
 with an API key the coach becomes an LLM agent.
+
+**Tech stack:** Python, PySide6 (Qt), SQLite, Anthropic and OpenAI-compatible APIs, pytest, PyInstaller.
+
+![Today view](docs/screenshots/today.png)
+
+| Week plan | Light theme |
+|---|---|
+| ![Week view](docs/screenshots/week.png) | ![Today view in the light theme](docs/screenshots/today-light.png) |
 
 ## Setup
 
 Requires Python 3.11 or newer on Windows.
 
 ```bat
+git clone https://github.com/husseinAlomar2024/Neuro-plan.git
+cd Neuro-plan
 py -3.13 -m venv .venv
 .venv\Scripts\python -m pip install -r requirements.txt -r requirements-dev.txt
 ```
@@ -67,15 +79,15 @@ line and answers the same message in offline mode; the same line is written to `
 - **Reviews** — spaced-repetition reviews (1, 3, 7, 16, 35 days) with Again / Hard / Good / Easy.
 - **Settings** — provider, models, key, proactive level, daily AI call cap, end-of-day time, theme,
   text size, week start, plan horizon, export / import (JSON), reset to demo data.
+- **Coach panel** (right) — chat, proactive messages, "Actions executed" badges with **Undo**, confirm cards
+  for destructive actions, option buttons for risks and skipped blocks. It collapses to an icon with an
+  unread badge.
 
 **Look and layout.** Three themes switch live: *Midnight* (dark, default), *Ivory & Gold* (light) and *Mist*
 (soft neutral) — in Settings or with the theme button at the bottom of the sidebar. *Text size* is
 Small / Medium / Large (chat text 13 / 15 / 17 px, the rest scales with it); **Ctrl+Plus**, **Ctrl+Minus**
 and **Ctrl+0** change it live. Drag the thin dividers between the centre view and the coach panel and
 between the subject list and the form (double-click one to reset it); positions are remembered.
-- **Coach panel** (right) — chat, proactive messages, "Actions executed" badges with **Undo**, confirm cards
-  for destructive actions, option buttons for risks and skipped blocks. It collapses to an icon with an
-  unread badge.
 
 ## Test
 
